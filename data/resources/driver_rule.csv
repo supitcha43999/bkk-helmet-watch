@@ -1,0 +1,4 @@
+rule,accuracy,n_bikes
+top = driver,0.41578947368421054,190
+bottom = driver,0.5842105263157895,190
+per-camera rule (leave-one-out),0.6105263157894737,190

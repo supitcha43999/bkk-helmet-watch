@@ -1,0 +1,2 @@
+comparison,odds_ratio,ci_low,ci_high,p_value,camera_level_spearman,camera_level_p
+near station (≤500 m) vs farther,0.779,0.642,0.945,0.011,0.078,0.531

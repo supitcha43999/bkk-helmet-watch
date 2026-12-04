@@ -1,0 +1,85 @@
+table,column,description
+camera_hour.csv,cam,BMA camera ID
+camera_hour.csv,weekend,Saturday or Sunday
+camera_hour.csv,hour,hour of day
+camera_hour.csv,frames,usable frames analysed
+camera_hour.csv,ridden_bikes,motorcycles with at least one head
+camera_hour.csv,bikes_with_passenger,motorcycles with 2+ heads
+camera_hour.csv,bikes_per_frame,ridden motorcycles per frame (traffic level)
+camera_hour.csv,passenger_bikes_per_frame,bikes with a passenger per frame
+camera_summary.csv,cam,BMA camera ID
+camera_summary.csv,name,camera location name
+camera_summary.csv,latitude,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,longitude,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,km_to_rail,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,nearest_station,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,n_school,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,n_market,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,n_police,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,near_police_box,camera feature from notebook 01 (OSM / Wikipedia / Open-Meteo)
+camera_summary.csv,frames,usable frames analysed
+camera_summary.csv,ridden_bikes,motorcycles with at least one head
+camera_summary.csv,bikes_with_passenger,motorcycles with 2+ heads
+camera_summary.csv,bikes_per_frame,ridden motorcycles per frame (traffic level)
+camera_summary.csv,passenger_share,share of ridden bikes with a passenger
+camera_summary.csv,best_window,2-hour weekday window with most riders
+camera_summary.csv,window_bikes_per_frame,ridden bikes per frame in that window
+camera_summary.csv,traffic_rank,1 = busiest camera
+demo_bikes.csv,image,frame ID = camera_YYYYMMDD_HHMMSS
+demo_bikes.csv,cam,BMA camera ID
+demo_bikes.csv,timestamp,frame time
+demo_bikes.csv,bike_id,motorcycle index within the frame (-1 = head not on a bike)
+demo_bikes.csv,det_conf,detector confidence
+demo_bikes.csv,riders,heads assigned to the bike
+demo_bikes.csv,driver_status,helmet status of the driver
+demo_bikes.csv,passengers,number of passengers
+demo_bikes.csv,passengers_no_helmet,passengers predicted without a helmet
+demo_bikes.csv,x1,box left (px)
+demo_bikes.csv,y1,box top (px)
+demo_bikes.csv,x2,box right (px)
+demo_bikes.csv,y2,box bottom (px)
+demo_heads.csv,image,frame ID = camera_YYYYMMDD_HHMMSS
+demo_heads.csv,cam,BMA camera ID
+demo_heads.csv,timestamp,frame time
+demo_heads.csv,head_id,head index within the frame
+demo_heads.csv,bike_id,motorcycle index within the frame (-1 = head not on a bike)
+demo_heads.csv,role,"driver = top head on the bike (camera rule from notebook 02), passenger = other heads"
+demo_heads.csv,status,helmet / no_helmet / unclear from the head classifier
+demo_heads.csv,p_no_helmet,classifier probability of no helmet
+demo_heads.csv,det_conf,detector confidence
+demo_heads.csv,head_px,head height in pixels
+demo_heads.csv,x1,box left (px)
+demo_heads.csv,y1,box top (px)
+demo_heads.csv,x2,box right (px)
+demo_heads.csv,y2,box bottom (px)
+demo_images.csv,image,frame ID = camera_YYYYMMDD_HHMMSS
+demo_images.csv,cam,BMA camera ID
+demo_images.csv,heads_helmet,heads with helmet in the frame
+demo_images.csv,heads_no_helmet,heads without helmet in the frame
+demo_images.csv,heads_unclear,heads too small/blurred to judge
+demo_images.csv,bikes,motorcycles detected
+demo_images.csv,ridden_bikes,motorcycles with at least one head
+demo_images.csv,bikes_with_passenger,motorcycles with 2+ heads
+enforcement_plan.csv,traffic_rank,1 = busiest camera
+enforcement_plan.csv,cam,BMA camera ID
+enforcement_plan.csv,name,camera location name
+enforcement_plan.csv,best_window,2-hour weekday window with most riders
+enforcement_plan.csv,window_bikes_per_frame,ridden bikes per frame in that window
+enforcement_plan.csv,passenger_share,share of ridden bikes with a passenger
+enforcement_plan.csv,note,suggested focus
+kpi_summary.csv,kpi,indicator
+kpi_summary.csv,value,value (share 0-1 or count)
+kpi_summary.csv,ci_low,95% CI lower
+kpi_summary.csv,ci_high,95% CI upper
+kpi_summary.csv,source,team labels (rates) or model (traffic)
+model_accuracy_summary.csv,metric,accuracy measure
+model_accuracy_summary.csv,value,value (share 0-1 or count)
+model_accuracy_summary.csv,count,numerator/denominator
+model_accuracy_summary.csv,meaning,plain-language meaning
+station_passengers.csv,comparison,groups compared
+station_passengers.csv,odds_ratio,odds ratio (>1 = more passengers)
+station_passengers.csv,ci_low,95% CI lower
+station_passengers.csv,ci_high,95% CI upper
+station_passengers.csv,p_value,p-value
+station_passengers.csv,camera_level_spearman,rank correlation across cameras
+station_passengers.csv,camera_level_p,p-value of that correlation

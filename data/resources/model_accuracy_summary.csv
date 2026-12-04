@@ -1,0 +1,8 @@
+metric,value,count,meaning
+Sensitivity (recall) — no helmet,75.6%,34/45,คนไม่ใส่หมวก โมเดลจับได้กี่ %
+Specificity — helmet,92.6%,375/405,คนใส่หมวก โมเดลบอกถูกกี่ %
+Balanced accuracy,84.1%,,ค่าเฉลี่ย 2 ค่าบน: ตัวเลขหลักที่ควรรายงาน
+Accuracy (helmet vs no helmet),90.9%,409/450,ถูกทั้งหมด / ศีรษะที่เห็นชัดและโมเดลหาเจอ
+Baseline: always 'helmet',90.0%,,accuracy ถ้าทายว่าใส่ทุกคน (ใช้เทียบ)
+Precision — no helmet (incl. unclear heads),37.4%,,ที่โมเดลบอกว่าไม่ใส่ ถูกจริงกี่ % → ต่ำ จึงไม่ใช้โมเดลคิดอัตรา
+Clear heads found by detector,84.1%,,ศีรษะที่เห็นชัด detector หาเจอกี่ %

@@ -1,0 +1,5 @@
+# only needed to rebuild data/ with scripts/ (not to run the dashboard)
+-r requirements.txt
+requests>=2.31
+ultralytics>=8.3
+opencv-python-headless>=4.8

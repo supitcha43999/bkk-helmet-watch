@@ -1,0 +1,11 @@
+traffic_rank,cam,name,best_window,window_bikes_per_frame,passenger_share,note
+1,118,Ratchada-Sutthisan Intersection,17:00–19:00,8.967,0.098,
+2,75,Under the overpass on Narathiwas Road,07:00–09:00,12.941,0.121,
+3,500,Pra Tu Num Intersection,07:00–09:00,8.105,0.232,many passengers: check back-seat helmets
+4,124,Central barrier near the police box on Ratchadaphisek Road,07:00–09:00,6.959,0.103,
+5,11,Traffic Lights near Soi Rajavithi  6 on Rajavithi  Road,17:00–19:00,5.917,0.103,
+6,1195,Near the police box on Mahai Sawan Road (Inbound),17:00–19:00,8.3,0.141,many passengers: check back-seat helmets
+7,604,Silom-Naradhiwas Intersection,08:00–10:00,6.063,0.096,
+8,1112,Sutthisan Intersection,08:00–10:00,5.053,0.136,many passengers: check back-seat helmets
+9,68,In front of bangkokbank Worachak Branch on Worachak Road,07:00–09:00,7.145,0.113,
+10,112,near the police box on Thiam Ruam Mit Road,17:00–19:00,8.912,0.108,

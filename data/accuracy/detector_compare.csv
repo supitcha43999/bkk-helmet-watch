@@ -1,0 +1,6 @@
+model,imgsz,no_helmet sens,helmet spec,Youden J,no_helmet heads (clear),clear heads found,moto recall (IoU 0.3),mAP50,mAP50-95,motorcycle P,motorcycle R,head_helmet P,head_helmet R,head_no_helmet P,head_no_helmet R,head_unclear P,head_unclear R
+R2_yolo11s_640,640,0.515,0.98,0.495,33.0,0.679,0.845,0.548,0.254,0.726,0.819,0.711,0.641,0.594,0.372,0.349,0.333
+R2_yolo11s_960,960,0.545,0.987,0.532,44.0,0.79,0.81,0.561,0.264,0.755,0.789,0.563,0.764,0.455,0.455,0.57,0.187
+R2_twostage,960,0.756,0.926,0.681,45.0,0.841,0.849,,,,,,,,,,
+model A (public),1280,,,,,,0.303,,,,,,,,,,
+R1_yolo11s_640 (รอบ 1),640,0.286,1.0,0.286,7.0,0.594,0.784,0.401,0.152,,,,,,,,

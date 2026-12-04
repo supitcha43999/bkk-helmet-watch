@@ -1,0 +1,7 @@
+kpi,value,ci_low,ci_high,source
+Riders without a helmet,0.1053,0.0873,0.1264,team labels
+Drivers without a helmet,0.0677,0.0528,0.0863,team labels
+Passengers without a helmet,0.5256,0.4162,0.6326,team labels
+Ridden bikes per frame,2.1375,,,model
+Share of ridden bikes with a passenger,0.1342,,,model
+Model balanced accuracy (held-out cameras),0.8407,,,validation
