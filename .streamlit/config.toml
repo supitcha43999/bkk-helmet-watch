@@ -7,7 +7,7 @@ textColor = "#1B2430"
 font = "sans serif"
 
 [server]
-headless = false
+headless = true
 
 [client]
 toolbarMode = "viewer"
