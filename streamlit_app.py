@@ -69,6 +69,7 @@ p.page-sub {color: #5C6670; font-size: 1.05rem; margin-bottom: 1.2rem;}
 .step::before {counter-increment: s; content: counter(s); position: absolute; left: 14px; top: 10px; width: 26px; height: 26px; border-radius: 50%;
                background: #2F6FED; color: #fff; font-weight: 700; text-align: center; line-height: 26px; font-size: 0.85rem;}
 .step b {color: #1B2430;}
+.howto .step::before {background: #F76707 !important; color: #FFFFFF !important;}
 .flow {display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: stretch; gap: 8px; margin: 0.6rem 0 1rem 0;}
 .flow .box {flex: 1 1 0; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7EC; border-radius: 12px; padding: 10px 12px; font-size: 0.85rem; color: #3D4752;}
 .flow .box b {display: block; color: #1B2430; font-size: 0.95rem; margin-bottom: 2px;}

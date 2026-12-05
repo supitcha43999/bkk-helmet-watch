@@ -13,53 +13,55 @@ BOLD = re.compile(r"[*][*](.+?)[*][*]")
 ITAL = re.compile(r"[*](.+?)[*]")
 IMG = Path(__file__).resolve().parents[1] / "assets" / "howto"
 
-# goal -> (page key, list of steps). Each step: screenshot, title, numbered hints matching the red badges on the screenshot.
+# goal -> (page key, list of steps). Each step: screenshot, title, hints. When a screenshot has orange numbered markers,
+# hint 1 matches marker 1, hint 2 marker 2, and so on.
 GUIDES = {
     "Find hotspots on the map": ("map", [
-        ("map_top.jpg", "Choose when and where", [
-            "**News**: headlines from the day you pick. Useful when a day looks unusual.",
-            "**Date**: slide to one day, or keep *All week*.",
-            "**Time of day**: drag both ends, e.g. 07:00–09:00 for the morning rush.",
-            "**Location**: zoom to one district."]),
-        ("map_filters.jpg", "Choose what to look for", [
-            "**1 · Place type**: all ticked at the start (every camera). Untick a kind of place to hide cameras that are only near it.",
-            "**2 · Condition**: no helmet, carrying a passenger, or triple riding. The map colours change with it.",
-            "**How to read the map**: red / yellow / green levels, and circle size by number of riders (how busy) or number of cases.",
-            "**Hover** a circle for a quick card with the numbers, **click** it for photos. Red = high, yellow = medium, green = low."]),
-        ("map_popup.jpg", "Read the popup", [
-            "**Big numbers with icons**: bare heads, passengers and triple riding at this camera in your filters.",
-            "**Sample frames**: scroll sideways. Green box = helmet, red = no helmet, yellow = unclear, blue = motorcycle.",
-            "**How accurate is this?** The model's accuracy, so you know how far to trust the boxes."]),
+        ("map.jpg", "Choose what to look at", [
+            "**When & where**: slide to one day (or keep *All week*), drag the hours, pick districts.",
+            "**News that day**: scraped headlines that help explain an unusual day.",
+            "**Showing** bar: always tells you which days, hours and places you are looking at.",
+            "**Place type**: all ticked at the start (every camera). Untick a kind of place to hide cameras that are only near it.",
+            "**Condition**: no helmet, carrying a passenger or triple riding. The map colours change with it.",
+            "**The map**: red / yellow / green = top / middle / bottom third of cameras for that condition. Bigger circle = more riders."]),
+        ("hover.jpg", "Hover a camera for a quick card", [
+            "The condition you chose is shown **big**, the other two small, plus riders per image.",
+            "*Click for photos and details* opens the camera popup."]),
+        ("popup.jpg", "Click a camera for the evidence", [
+            "**Three numbers** for this camera in your filters: bare heads, passengers, triple riding.",
+            "**Sample photos**: scroll sideways. Green box = helmet, red = no helmet, yellow = unclear, blue = motorcycle.",
+            "**How accurate is this?** tells you how far to trust the boxes."]),
     ]),
     "Study one camera": ("camera", [
-        ("camera_top.jpg", "Pick a camera and read the summary", [
-            "**Filters**: dates, hours and weekday/weekend for the whole page.",
+        ("camera.jpg", "Pick a camera and read its numbers", [
             "**Camera list**: type a road, junction, district or camera number.",
             "**…or click a dot on the map.** The black dot is the camera you are looking at.",
-            "**Key numbers** with icons: riders per frame, passengers, triple riding, bare heads, "
+            "**Six key numbers**: riders per image, passengers, triple riding, bare heads, "
             "busiest hour (orange) and quietest hour (green)."]),
-        ("camera_frame.jpg", "See the peak hour, frame by frame", [
-            "**Photos from this camera**: the switch picks *Peak hour · every 10 minutes* or *One photo per hour*.",
-            "**Peak hour**: the date and time in the orange banner, then every photo from that hour.",
-            "**Hour summary**: motorcycles, passengers, triple riding and bare heads in that hour.",
-            "**One card per frame** (about every 10 minutes) with its own counts. Green box = helmet, red = no helmet.",
-            "**Download** this camera's hourly data as a CSV file."]),
+        ("photos.jpg", "See the photos of its busiest hour", [
+            "**Switch**: *Peak hour · every 10 minutes* or *One photo per hour*.",
+            "**Busiest single hour of the week** for this camera.",
+            "**Hour totals**: motorcycles, passengers, triple riding and bare heads in that hour.",
+            "**One card per photo** (about every 10 minutes) with its own counts and the model's boxes."]),
     ]),
     "See the big picture": ("overview", [
         ("overview.jpg", "Start on Overview", [
-            "Four key numbers at the top: overall no-helmet rate, passengers vs drivers, passengers and triple riding.",
-            "Two charts: how many people ride on one motorcycle, and who rides without a helmet.",
-            "Three findings in plain words."]),
+            "**Four headline numbers**: cameras, images analysed, motorcycles counted, model accuracy.",
+            "**Two questions, two answers**: who rides without a helmet, and how many people ride on one motorcycle.",
+            "**What we found**: three findings, one big number and one line each."]),
     ]),
     "Check how accurate it is": ("accuracy", [
-        ("accuracy.jpg", "Open Data → Accuracy", [
-            "Headline measures: motorcycles found, heads found, balanced accuracy, false alarms.",
-            "Confusion matrix: rows are what the team saw, columns are what the model said.",
-            "Comparison of three methods and how the bare-head threshold was chosen."]),
+        ("accuracy.jpg", "How we tested, and the results", [
+            "**How we tested it**: whole cameras held out, threshold tuned elsewhere, people as the reference, balanced accuracy.",
+            "**Results on the 18 test cameras**: motorcycles found, clear heads found, balanced accuracy, wrongly called bare.",
+            "Further down: **how far we improved it**, the confusion matrix and the three methods compared."]),
+        ("limits.jpg", "Limits, and how we handle them", [
+            "Each box is one weak spot of the model, with the numbers behind it.",
+            "The green **What we do** line says how the dashboard handles it."]),
     ]),
     "Download the data": ("resources", [
         ("resources.jpg", "Open Data → Resource hub", [
-            "Search for a table, or browse by group.",
+            "**Search** for a table, or browse the groups.",
             "Open a table to preview it, then press **Download CSV**.",
             "References and sample CCTV frames are at the bottom."]),
     ]),
@@ -81,7 +83,7 @@ def walkthrough(goal: str):
         c[0].image(str(IMG / img), use_container_width=True)
         with c[1]:
             html = "".join("<div class='step'>" + ITAL.sub(r"<i>\1</i>", BOLD.sub(r"<b>\1</b>", h)) + "</div>" for h in hints)
-            st.markdown("<div class='steps'>" + html + "</div>", unsafe_allow_html=True)
+            st.markdown("<div class='steps howto'>" + html + "</div>", unsafe_allow_html=True)
             nav = st.columns(2)
             if nav[0].button("← Back", key=f"b_{key}", disabled=i == 0, use_container_width=True):
                 st.session_state[key] = i - 1
@@ -148,6 +150,7 @@ def render():
 <div class='step'><b style='color:#2F6FED'>Blue cards and charts</b>: how many riders, passengers and triple riders (traffic).</div>
 <div class='step'><b style='color:#E03131'>Red</b>: riders without a helmet, the safety problem we track.</div>
 <div class='step'><b style='color:#5C6670'>Grey</b>: how sure the model is (confidence, heads found).</div>
+<div class='step'><b style='color:#F76707'>Orange</b> / <b style='color:#2B8A3E'>green</b>: the busiest / quietest hour of a camera.</div>
 <div class='step'><b>Map only</b>: red / yellow / green = high / medium / low compared with the other cameras.</div></div>""",
                 unsafe_allow_html=True)
 
