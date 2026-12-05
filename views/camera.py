@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 import pydeck as pdk
 import streamlit as st
 
-from lib.data import (AMBER, BLUE, DAYS, GREEN, GREY, RED, apply_filters, cam_label, chips, draw_frame, filter_panel, header, kpi, load,
+from lib.data import (keep_tooltips_inside, AMBER, BLUE, DAYS, GREEN, GREY, RED, apply_filters, cam_label, chips, draw_frame, filter_panel, header, kpi, load,
                       plotly_style)
 from lib.icons import TONES, svg
 from lib.images import full_archive_available
@@ -38,6 +38,7 @@ def camera_picker(cams: pd.DataFrame, frames: pd.DataFrame) -> str:
                                          "<div style='font-size:11px;color:#8B95A1;margin-top:4px'>click to open</div>",
                                  "style": {"backgroundColor": "white", "color": "#1B2430", "borderRadius": "10px", "padding": "10px 12px",
                                            "boxShadow": "0 6px 20px rgba(0,0,0,.18)"}})
+        keep_tooltips_inside()
         ev = st.pydeck_chart(deck, on_select="rerun", selection_mode="single-object", key="cam_map", height=420)
         hit = (ev.selection.objects.get("pick") or [None])[0] if ev and ev.selection else None
         if hit and hit["cam"] != st.session_state.get("_cam_last_click"):

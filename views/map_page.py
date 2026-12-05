@@ -8,7 +8,7 @@ import pydeck as pdk
 import streamlit as st
 
 from lib.icons import TONES, data_uri
-from lib.data import (CONDITIONS, DAYS, LANDMARKS, LEVEL_COLORS, apply_filters, camera_conditions, header, kpi, levels, load, draw_frame)
+from lib.data import (keep_tooltips_inside, CONDITIONS, DAYS, LANDMARKS, LEVEL_COLORS, apply_filters, camera_conditions, header, kpi, levels, load, draw_frame)
 
 LANDMARK_ICONS = {"lm_traffic_light": ":material/traffic:", "lm_rail": ":material/train:", "lm_crossing": ":material/directions_walk:",
                   "lm_school": ":material/school:"}
@@ -36,7 +36,7 @@ def news_box(news: pd.DataFrame, dates: list[str]):
     rel = n[n.topic != "other"]
     with st.container(key="map_news"):
         top = st.columns([3, 1])
-        top[0].markdown("**:material/newspaper: News that day**")
+        top[0].markdown("<div class='nhead'>News that day</div>", unsafe_allow_html=True)
         when = DAYS[dates[0]] if len(dates) == 1 else f"{len(dates)} days"
         top[1].caption(when)
         if n.empty:
@@ -45,12 +45,12 @@ def news_box(news: pd.DataFrame, dates: list[str]):
         counts = rel.topic.value_counts()
         summary = ", ".join(f"{v} on {TOPIC_LABEL[k].lower()}" for k, v in counts.head(3).items()) or "no road-related stories"
         st.caption(f"{len(n)} headlines · {summary}")
-        show = pd.concat([rel, n[n.topic == "other"]]).head(2)
+        show = pd.concat([rel, n[n.topic == "other"]]).head(1)
         for r in show.itertuples():
             st.markdown(f"<div class='news-item'><span class='tag'>{TOPIC_LABEL[r.topic]}</span>"
                         f"<a href='{r.link}' target='_blank'>{r.title[:110]}</a><br><small>{r.source} · {DAYS.get(r.date, r.date)}</small></div>",
                         unsafe_allow_html=True)
-        if len(n) > 2:
+        if len(n) > 1:
             with st.popover(f"All {len(n)} headlines", use_container_width=True):
                 for r in pd.concat([rel, n[n.topic == "other"]]).itertuples():
                     st.markdown(f"<div class='news-item'><span class='tag'>{TOPIC_LABEL[r.topic]}</span>"
@@ -173,9 +173,8 @@ def render():
                     "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#2F6FED' stroke-width='2.2' stroke-linecap='round'>"
                     "<path d='M4 7h9M17 7h3M4 17h3M11 17h9'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg></span>Filters</div>", unsafe_allow_html=True)
         with st.container(key="mf_place"):
-            sec("1", "Place type", "teal")
+            sec("1", "Place type", "red")
             chosen = [k for k, lab in LANDMARKS.items() if st.checkbox(f"{LANDMARK_ICONS[k]} {lab}", value=True, key=f"lm_{k}")]
-            other = st.checkbox(":material/more_horiz: None of these", value=True, key="lm_other")
         st.markdown("<div class='fdiv'></div>", unsafe_allow_html=True)
         with st.container(key="mf_cond"):
             sec("2", "Condition", "red")
@@ -183,7 +182,7 @@ def render():
                             format_func=lambda k: f"{CONDITIONS[k]['icon']} {CONDITIONS[k]['label']}")
         st.markdown("<div class='fdiv'></div>", unsafe_allow_html=True)
         with st.container(key="mf_key"):
-            sec("3", "Circle size", "violet")
+            sec("3", "Circle size", "red")
             size = st.radio("Circle size", ["Number of riders", "Number of cases"], key="map_size", label_visibility="collapsed",
                             help="Riders = how busy the camera is. Cases = how many no-helmet / passenger / triple-riding cases it saw.")
             st.markdown("<div class='legend'><span><i style='background:#E5484D'></i>High</span><span><i style='background:#F5A524'></i>Medium</span>"
@@ -194,7 +193,7 @@ def render():
     # all boxes ticked = every camera; untick a place type to drop cameras that are only near that kind of place
     lm = list(LANDMARKS)
     keep = cc[chosen].any(axis=1) if chosen else pd.Series(False, index=cc.index)
-    if other:
+    if len(chosen) == len(lm):                       # everything ticked = every camera, also the 2 near none of these places
         keep |= ~cc[lm].any(axis=1)
     cc = cc[keep]
     if district:
@@ -223,6 +222,7 @@ def render():
         deck = pdk.Deck(map_style="light", initial_view_state=pdk.ViewState(latitude=lat, longitude=lon, zoom=zoom),
                         layers=layers, tooltip={"html": tooltip_html(cond), "style": {"backgroundColor": "white", "color": "#1B2430",
                                                 "borderRadius": "12px", "boxShadow": "0 6px 24px rgba(0,0,0,.18)", "padding": "12px"}})
+        keep_tooltips_inside()
         ev = st.pydeck_chart(deck, on_select="rerun", selection_mode="single-object", key="map_deck", height=560)
         if CONDITIONS[cond]["note"]:
             st.caption(CONDITIONS[cond]["note"])

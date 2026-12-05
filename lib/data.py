@@ -189,5 +189,38 @@ def chips(items):
 
 def plotly_style(fig, height=340):
     fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=30, b=10), font=dict(family="Inter, sans-serif", size=13),
+                      paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
                       legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title=None))
     return fig
+
+
+_TOOLTIP_JS = """
+<script>
+// Map hover cards: if a card would spill past the right or bottom edge of the map, flip it to the left / above the cursor.
+(function () {
+  const doc = window.parent.document;
+  if (doc.__bkkTooltipFix) return;
+  doc.__bkkTooltipFix = true;
+  const RE = /translate\\(\\s*(-?[\\d.]+)px,\\s*(-?[\\d.]+)px\\)/;
+  function fix(t) {
+    const host = t.closest('[data-testid="stDeckGlJsonChart"]');
+    const m = RE.exec(t.style.transform || "");
+    if (!host || !m) return;
+    const x = +m[1], y = +m[2], W = host.clientWidth, H = host.clientHeight, w = t.offsetWidth, h = t.offsetHeight;
+    let nx = x, ny = y;
+    if (x + w > W - 6) nx = Math.max(4, x - w - 16);
+    if (y + h > H - 6) ny = Math.max(4, y - h - 16);
+    if (nx !== x || ny !== y) t.style.transform = "translate(" + nx + "px, " + ny + "px)";
+  }
+  new MutationObserver(ms => ms.forEach(m => {
+    if (m.target.classList && m.target.classList.contains("deck-tooltip")) fix(m.target);
+  })).observe(doc.body, {attributes: true, attributeFilter: ["style"], subtree: true});
+})();
+</script>
+"""
+
+
+def keep_tooltips_inside():
+    """Call once on a page with a pydeck map: keeps hover cards inside the map near its edges."""
+    import streamlit.components.v1 as components
+    components.html(_TOOLTIP_JS, height=0)

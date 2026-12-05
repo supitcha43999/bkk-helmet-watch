@@ -6,7 +6,7 @@ import numpy as np
 import pydeck as pdk
 import streamlit as st
 
-from lib.data import CONDITIONS, LEVEL_COLORS, camera_conditions, draw_frame, header, levels, load
+from lib.data import keep_tooltips_inside, CONDITIONS, LEVEL_COLORS, camera_conditions, draw_frame, header, levels, load
 from lib.nav import PAGES
 
 BOLD = re.compile(r"[*][*](.+?)[*][*]")
@@ -112,6 +112,7 @@ def try_it():
                                       pickable=True, stroked=True, get_line_color=[255, 255, 255], line_width_min_pixels=1)],
                     tooltip={"text": "{name}\nlevel: {level}"})
     with c[1]:
+        keep_tooltips_inside()
         st.pydeck_chart(deck, height=330)
         counts = cc.level.value_counts()
         st.caption(f"{counts.get('high', 0)} red · {counts.get('medium', 0)} yellow · {counts.get('low', 0)} green cameras")

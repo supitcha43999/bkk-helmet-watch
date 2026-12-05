@@ -7,6 +7,10 @@ import streamlit as st
 
 st.set_page_config(page_title="Bangkok Helmet Watch", page_icon=":material/two_wheeler:", layout="wide")
 
+from lib import cards  # noqa: E402  (bordered containers become white cards, see lib/cards.py)
+cards.install()
+cards.reset()
+
 st.markdown("""
 <style>
 .block-container {padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1250px;}
@@ -19,7 +23,7 @@ p.page-sub {color: #5C6670; font-size: 1.05rem; margin-bottom: 1.2rem;}
 .kpi-l {font-size: 0.85rem; color: #5C6670;}
 .kpi-v {font-size: 2.1rem; font-weight: 700; color: #1B2430; line-height: 1.25;}
 .kpi-n {font-size: 0.78rem; color: #8B95A1;}
-.note {background: #F3F5F8; border-radius: 10px; padding: 10px 14px; color: #3D4752; font-size: 0.9rem;}
+.note {background: #FFFFFF; border: 1px solid #DDE2E9; border-left: 4px solid #2F6FED; border-radius: 10px; padding: 10px 14px; color: #3D4752; font-size: 0.9rem;}
 .legend span {display: inline-block; margin-right: 14px; font-size: 0.85rem; color: #3D4752;}
 .legend i {display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px;}
 .fhead {display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 800; color: #1B2430; margin-bottom: 2px;}
@@ -27,9 +31,12 @@ p.page-sub {color: #5C6670; font-size: 1.05rem; margin-bottom: 1.2rem;}
 .fsec {display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; color: #1B2430; margin: 4px 0 4px;}
 .fsec .num {font-size: 0.85rem; font-weight: 800; border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center;
             justify-content: center; background: #E8EFFE; color: #2F6FED;}
-.st-key-map_when, .st-key-map_filters, .st-key-map_rank {background: #FFFFFF; border: 1px solid #E3E7EC; border-radius: 14px; padding: 14px 16px;}
-.st-key-map_news {background: #F3F5F8; border-radius: 14px; padding: 12px 14px; font-size: 0.85rem;}
-.st-key-map_news .news-item {font-size: 0.8rem;}
+.st-key-map_when, .st-key-map_filters, .st-key-map_rank {background: #FFFFFF; border: 1px solid #DDE2E9; border-radius: 14px; padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(27,36,48,.06), 0 4px 14px rgba(27,36,48,.05);}
+.st-key-map_when {border-top: 4px solid #2F6FED;}
+.st-key-map_news {background: transparent; border: 1px dashed #CDD3DB; border-radius: 14px; padding: 10px 12px; font-size: 0.8rem; opacity: .92;}
+.st-key-map_news .news-item {font-size: 0.76rem; border-bottom-color: #DDE2E9;}
+.st-key-map_news .nhead {font-size: 0.82rem; font-weight: 700; color: #5C6670;}
 [data-testid="stMain"] h3 {display: flex; align-items: center;}
 [data-testid="stMain"] h3::before {content: ""; flex: 0 0 auto; width: 9px; height: 1em; background: #F76707; border-radius: 0 6px 6px 0; margin-right: 12px;}
 .st-key-map_rank {margin-top: 10px;}
@@ -38,9 +45,31 @@ p.page-sub {color: #5C6670; font-size: 1.05rem; margin-bottom: 1.2rem;}
 .gap b {color: #1B2430; font-size: 1rem;}
 .gap .fix {margin-top: 8px; padding: 8px 10px; background: #E6F5E9; border-radius: 8px; color: #1B2430;}
 .gap .fix b {color: #2B8A3E; font-size: 0.9rem;}
-.fnow {display: flex; align-items: center; flex-wrap: wrap; gap: 10px; background: #E8EFFE; border-left: 6px solid #2F6FED;
+.tgrid {display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 6px 0 18px;}
+@media (max-width: 1000px) {.tgrid {grid-template-columns: repeat(2, 1fr);}}
+.member .mtop {height: 6px;}
+.tnum {display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 4px 0 18px;}
+.tnum div {background: #FFFFFF; border: 1px solid #DDE2E9; border-radius: 12px; padding: 12px 14px;}
+.tnum b {display: block; font-size: 1.5rem; color: #1B2430; line-height: 1.1;}
+.tnum span {font-size: 0.8rem; color: #5C6670;}
+.tmatrix {width: 100%; border-collapse: separate; border-spacing: 0; background: #FFFFFF; border: 1px solid #DDE2E9; border-radius: 14px; overflow: hidden;}
+.tmatrix th, .tmatrix td {padding: 10px 14px; font-size: 0.9rem; border-bottom: 1px solid #EEF1F4; text-align: center;}
+.tmatrix th {background: #F7F8FA; color: #1B2430; font-weight: 700;}
+.tmatrix td:first-child, .tmatrix th:first-child {text-align: left;}
+.tmatrix tr:last-child td {border-bottom: none;}
+.tmatrix .dot {display: inline-block; width: 14px; height: 14px; border-radius: 50%;}
+.member {background: #FFFFFF; border: 1px solid #DDE2E9; border-radius: 16px; overflow: hidden; height: 100%;
+          box-shadow: 0 2px 10px rgba(27,36,48,.05);}
+.member img {width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;}
+.member .mb {padding: 12px 16px 14px;}
+.member .mrole {display: inline-block; font-size: 0.75rem; font-weight: 800; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px;}
+.member .mname {font-size: 1.08rem; font-weight: 800; color: #1B2430; line-height: 1.25;}
+.member .mid {font-size: 0.82rem; color: #8B95A1; margin-bottom: 6px;}
+.member ul {margin: 0; padding-left: 18px; font-size: 0.86rem; color: #3D4652;}
+.member li {margin-bottom: 3px;}
+.fnow {display: flex; align-items: center; flex-wrap: wrap; gap: 10px; background: #FFF6DB; border-left: 6px solid #F5A524;
         border-radius: 0 12px 12px 0; padding: 10px 18px; margin: 14px 0 12px;}
-.fnow .lab {font-size: 0.78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2F6FED; margin-right: 6px;}
+.fnow .lab {font-size: 0.78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9A6A00; margin-right: 6px;}
 .fnow .v {font-size: 1.35rem; font-weight: 800; color: #1B2430;}
 .fnow .dot {color: #8B95A1; font-size: 1.2rem;}
 .rhead {display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 1.15rem; font-weight: 800; color: #E03131; margin-bottom: 6px;}
@@ -115,7 +144,7 @@ p.page-sub {color: #5C6670; font-size: 1.05rem; margin-bottom: 1.2rem;}
 .page-head {display: flex; align-items: center; justify-content: flex-start; gap: 14px; margin: 0.4rem 0 0.1rem 0;}
 .page-head div.page-title {margin: 0;}
 .page-head .ibadge {margin: 0; flex: 0 0 auto;}
-[data-testid="stSidebar"] {background: #F3F4F6;}
+[data-testid="stSidebar"] {background: #F3F4F6; border-right: 1px solid #E3E7EC;}
 [data-testid="stSidebarContent"] {display: flex; flex-direction: column;}
 [data-testid="stSidebarHeader"] {order: 0;}
 [data-testid="stSidebarUserContent"] {order: 1; padding-top: 0; padding-bottom: 0;}
@@ -124,7 +153,8 @@ p.page-sub {color: #5C6670; font-size: 1.05rem; margin-bottom: 1.2rem;}
 .brand .bl {display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: .14em; color: #F76707;}
 .brand .bn {display: block; font-size: 1.35rem; font-weight: 800; color: #1B2430; line-height: 1.15;}
 .brand .bs {display: block; font-size: 0.76rem; color: #8B95A1; margin-top: 4px;}
-[data-testid="stVerticalBlockBorderWrapper"] {background: #FFFFFF; border-radius: 14px; box-shadow: 0 2px 10px rgba(27,36,48,.04);}
+[data-testid="stVerticalBlockBorderWrapper"], [class*="st-key-card_"] {background: #FFFFFF; border-radius: 14px; border-color: #DDE2E9 !important;
+  box-shadow: 0 1px 3px rgba(27,36,48,.06), 0 4px 14px rgba(27,36,48,.05);}
 h3 {color: #1B2430;}
 .finding {background: #FFF6DB; border-radius: 14px; padding: 14px 16px; height: 100%; color: #3D4752;}
 .finding .lab {font-size: 0.72rem; font-weight: 700; letter-spacing: .08em; color: #B7791F; margin-top: 6px;}
@@ -156,7 +186,7 @@ h3 {color: #1B2430;}
 </style>""", unsafe_allow_html=True)
 
 from lib.nav import PAGES  # noqa: E402
-from views import overview, map_page, camera, accuracy, resources, visualize, how_to_use, story, method  # noqa: E402
+from views import overview, map_page, camera, accuracy, resources, visualize, how_to_use, story, method, team  # noqa: E402
 
 with st.sidebar:
     st.markdown("<div class='brand'><span class='bl'>BANGKOK</span><span class='bn'>Helmet Watch</span>"
@@ -171,12 +201,13 @@ PAGES.update({
     "visualize": st.Page(visualize.render, title="Visualize", icon=":material/insights:", url_path="visualize"),
     "story": st.Page(story.render, title="Project story", icon=":material/auto_stories:", url_path="story"),
     "method": st.Page(method.render, title="Data & method", icon=":material/menu_book:", url_path="method"),
+    "team": st.Page(team.render, title="Team", icon=":material/group:", url_path="team"),
     "howto": st.Page(how_to_use.render, title="How to use", icon=":material/help:", url_path="how-to-use"),
 })
 pages = {
     "Explore": [PAGES["overview"], PAGES["map"], PAGES["camera"]],
     "Data": [PAGES["accuracy"], PAGES["resources"], PAGES["visualize"]],
-    "About": [PAGES["story"], PAGES["method"]],
+    "About": [PAGES["story"], PAGES["method"], PAGES["team"]],
     "Help": [PAGES["howto"]],
 }
 st.navigation(pages, position="sidebar").run()
